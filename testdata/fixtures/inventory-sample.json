@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "route_candidates": {
+    "GetUser": {
+      "file_path": "src/UserController.java",
+      "handler_hint": { "container": "UserController", "name": "getUser" },
+      "context_hint": { "imports": ["test.auth.Client", "java.util.List"] },
+      "location": { "start": { "row": 42 } },
+      "resolved": {
+        "r1": {
+          "http_method": "GET",
+          "path": { "template": "/v1/users/{id}", "normalized": "/v1/users/{id}" },
+          "parameters": [
+            { "name": "id", "in": "path", "value_type": { "kind": "primitive", "title": "string" } }
+          ]
+        }
+      }
+    },
+    "CreateUser": {
+      "file_path": "src/UserController.java",
+      "handler_hint": { "container": "UserController", "name": "createUser" },
+      "context_hint": { "imports": [] },
+      "location": { "start": { "row": 60 } },
+      "resolved": {
+        "r1": {
+          "http_method": "POST",
+          "path": { "template": "/v1/users" },
+          "parameters": [],
+          "request_body": {
+            "parts": [
+              {
+                "name": "body",
+                "value_type": {
+                  "kind": "object",
+                  "properties": [
+                    { "name": "email", "value_type": { "kind": "primitive", "title": "string" } },
+                    {
+                      "name": "profile",
+                      "value_type": {
+                        "kind": "object",
+                        "properties": [
+                          { "name": "login", "value_type": { "kind": "primitive", "title": "string" } }
+                        ]
+                      }
+                    },
+                    { "name": "attributes", "value_type": { "kind": "unknown" } }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "TaskVariables": {
+      "file_path": "src/TaskController.java",
+      "handler_hint": { "container": "TaskController", "name": "variables" },
+      "context_hint": { "imports": [] },
+      "location": { "start": { "row": 10 } },
+      "resolved": {
+        "r1": {
+          "http_method": "GET",
+          "path": { "template": "/v1/tasks/{id}/variables" },
+          "parameters": []
+        }
+      }
+    },
+    "AdminSearch": {
+      "file_path": "src/AdminController.java",
+      "handler_hint": { "container": "AdminController", "name": "search" },
+      "context_hint": { "imports": [] },
+      "location": { "start": { "row": 5 } },
+      "resolved": {
+        "r1": {
+          "http_method": "POST",
+          "path": { "template": "/admin/tasks/search" },
+          "parameters": [
+            { "name": "status", "in": "query", "value_type": { "kind": "primitive", "title": "string" } }
+          ]
+        }
+      }
+    }
+  },
+  "const_decls": [
+    { "symbol": "SUPPORT_EMAIL", "file_path": "src/Config.java", "expression": "\"support@example.com\"" },
+    { "symbol": "TEST_CARD", "file_path": "src/TestData.java", "expression": "\"4242 4242 4242 4242\"" },
+    { "symbol": "BUILD_NUMBER", "file_path": "src/Version.java", "expression": "\"2026072901\"" }
+  ]
+}

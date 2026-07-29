@@ -1,0 +1,50 @@
+# Синтетические тестовые правила L3 (значения). Не продакшен-набор.
+# post_check задаётся свободным текстом — движок распознаёт проверку по ключевым словам.
+
+- id: t3.email
+  category: PII_DIRECT
+  target: [value]
+  pattern: '[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}'
+  description: "тест: email в значении (без post_check)"
+
+- id: t3.card
+  category: PAYMENT
+  target: [value]
+  pattern: '\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{2,4}\b'
+  post_check: "алгоритм Луна"
+  description: "тест: номер карты + Luhn"
+
+- id: t3.inn
+  category: PII_DIRECT
+  target: [value]
+  pattern: '\b\d{10}(\d{2})?\b'
+  post_check: "контрольные цифры ИНН"
+  description: "тест: ИНН + checksum + консервативный контекст"
+
+- id: t3.snils
+  category: PII_DIRECT
+  target: [value]
+  pattern: '\b\d{3}[-\s]?\d{3}[-\s]?\d{3}[-\s]?\d{2}\b'
+  post_check: "контрольная сумма СНИЛС"
+  description: "тест: СНИЛС + checksum"
+
+- id: t3.iban
+  category: FINANCIAL
+  target: [value]
+  pattern: '\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b'
+  post_check: "IBAN mod-97"
+  description: "тест: IBAN"
+
+- id: t3.ip
+  category: METADATA
+  target: [value]
+  pattern: '\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b'
+  post_check: "public ipv4, исключить private диапазоны"
+  description: "тест: публичный IPv4"
+
+- id: t3.unknown_check
+  category: BUSINESS
+  target: [value]
+  pattern: 'ORDER-\d{6}'
+  post_check: "сверка с внешним реестром заказов"
+  description: "тест: нереализованный post_check → правило пропускается c диагностикой"

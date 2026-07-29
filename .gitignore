@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Go build artifacts
+bin/
+dist/
+coverage.out
+*.test

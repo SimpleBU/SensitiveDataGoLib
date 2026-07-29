@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/vitaly/Documents/Claude/Projects/Product APISEC/**)",
+      "Bash(go version *)",
+      "Bash(go env *)",
+      "Read(//Users/vitaly/go/pkg/mod/**)",
+      "Read(//usr/local/go/**)",
+      "Read(//Users/vitaly/**)",
+      "Bash(brew install *)",
+      "Bash(/opt/homebrew/bin/go version *)"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+# Синтетические тестовые правила L1 (имена полей).
+# Написаны с нуля для unit-тестов механики движка — это НЕ продакшен-набор.
+
+- id: t1.email
+  category: PII_DIRECT
+  target: [param_name, body_field, response_field]
+  pattern: '(?i)^(email|user_email)$'
+  description: "тест: email по имени"
+  examples:
+    match: [email, userEmail]
+    no_match: [emailTemplate, mailbox]
+
+- id: t1.login.ind
+  category: PII_INDIRECT
+  target: [param_name, body_field, response_field]
+  pattern: '(?i)^login$'
+  description: "тест: login как косвенный идентификатор (для проверки приоритета)"
+
+- id: t1.login.auth
+  category: AUTH
+  target: [param_name, body_field]
+  pattern: '(?i)^(login|password)$'
+  description: "тест: login/password как AUTH (для проверки приоритета)"
+
+- id: t1.candidate
+  category: PII_INDIRECT
+  target: [param_name, body_field, response_field]
+  pattern: '^candidate_user_id$'
+  description: "тест: нормализация camelCase/UPPER_CASE"
+
+- id: t1.cyrillic
+  category: PII_DIRECT
+  target: [param_name, body_field, response_field]
+  pattern: '(?i)^(фио|инн)$'
+  description: "тест: кириллица в паттерне"
+
+- id: t1.header.auth
+  category: AUTH
+  target: [header]
+  pattern: '(?i)^authorization$'
+  description: "тест: заголовок (с учётом обрезки префикса x-)"
+
+- id: t1.disabled
+  category: BUSINESS
+  target: [param_name, body_field, response_field]
+  pattern: '(?i)^price$'
+  enabled: false
+  description: "тест: выключенное правило не срабатывает"

@@ -1,0 +1,30 @@
+# Намеренно битые/опасные правила — для теста ReDoS-guard и устойчивости загрузчика.
+# Ошибка каждого из них не должна ронять загрузку остальных файлов набора.
+
+- id: t9.bad_syntax
+  category: METADATA
+  target: [value]
+  pattern: '([a-z'
+  description: "битое: незакрытая скобка"
+
+- id: t9.redos
+  category: METADATA
+  target: [value]
+  pattern: '(a+)+$'
+  description: "опасное: вложенный неограниченный повтор"
+
+- category: METADATA
+  target: [value]
+  pattern: 'no-id-rule'
+  description: "битое: правило без id"
+
+- id: t9.no_pattern
+  category: METADATA
+  target: [value]
+  description: "битое: правило без pattern"
+
+- id: t9.ok
+  category: METADATA
+  target: [param_name]
+  pattern: '^trace_id$'
+  description: "валидное правило в том же файле — должно загрузиться"

@@ -1,0 +1,40 @@
+# Синтетические тестовые правила L2 (контекст endpoint). Не продакшен-набор.
+
+- id: t2.path.users
+  category: PII_DIRECT
+  target: [path]
+  pattern: '(?i)/(users?)(/|$|\{)'
+  description: "тест: endpoint про пользователей"
+  examples:
+    match: ['/v1/users', '/users/{id}']
+    no_match: ['/userscore']
+
+- id: t2.path.variables
+  category: DYNAMIC
+  target: [path]
+  pattern: '(?i)/(variables?)(/|$)'
+  description: "тест: контейнерный endpoint → runtime_scan_required"
+
+- id: t2.path.admin
+  target: [path]
+  sets_attribute: is_admin_path
+  pattern: '(?i)/(admin|actuator)(/|$)'
+  description: "тест: attribute-only правило без категории"
+
+- id: t2.path.export
+  target: [path]
+  sets_attribute: is_bulk_operation
+  pattern: '(?i)/(export|search)(/|$|\{)'
+  description: "тест: признак массовой выгрузки"
+
+- id: t2.class.users
+  category: PII_DIRECT
+  target: [class_name]
+  pattern: '(?i)User\w*Controller'
+  description: "тест: класс-обработчик про пользователей"
+
+- id: t2.import.auth
+  category: AUTH
+  target: [import]
+  pattern: '^test\.auth\.'
+  description: "тест: импорт auth-библиотеки"
