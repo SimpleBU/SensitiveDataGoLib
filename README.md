@@ -26,7 +26,7 @@ Go-библиотека, которая находит поля API, где мо
 ## Установка
 
 ```
-go get github.com/apisec/sdd
+go get github.com/SimpleBU/SensitiveDataGoLib
 ```
 
 ## Минимальный пример
@@ -37,9 +37,9 @@ package main
 import (
     "fmt"
 
-    "github.com/apisec/sdd/engine"
-    "github.com/apisec/sdd/model"
-    "github.com/apisec/sdd/rules"
+    "github.com/SimpleBU/SensitiveDataGoLib/engine"
+    "github.com/SimpleBU/SensitiveDataGoLib/model"
+    "github.com/SimpleBU/SensitiveDataGoLib/rules"
 )
 
 func main() {
